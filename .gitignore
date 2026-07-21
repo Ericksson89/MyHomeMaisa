@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Shopify
+node_modules/
+.env
+.env.*
+
+# Logs
+*.log
+
+# Editor
+.vscode/
+
+# Builds
+dist/
+build/
+
