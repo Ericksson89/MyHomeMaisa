@@ -1,0 +1,18 @@
+/* =====================================
+   Grupo Maisa Custom Styles
+   Theme: Trade Shopify 15.3.0
+===================================== */
+
+:root {
+  --maisa-radius: 12px;
+}
+
+/* Botones */
+.button {
+  border-radius: var(--maisa-radius);
+}
+
+/* Cards productos */
+.card {
+  border-radius: var(--maisa-radius);
+}
