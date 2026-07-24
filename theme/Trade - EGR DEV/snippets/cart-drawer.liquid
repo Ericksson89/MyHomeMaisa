@@ -85,9 +85,16 @@
           class="cart__contents cart-drawer__form"
           method="post"
         >
-          <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
-            {%- if cart != empty -%}
-              <div class="drawer__cart-items-wrapper">
+         
+          
+        
+<div id="CartDrawer-CartItems" class="drawer__contents js-contents">
+
+  {% render 'free-shipping-bar' %}
+
+  {%- if cart != empty -%}
+    
+    <div class="drawer__cart-items-wrapper">
                 <table class="cart-items" role="table">
                   <thead role="rowgroup">
                     <tr role="row">

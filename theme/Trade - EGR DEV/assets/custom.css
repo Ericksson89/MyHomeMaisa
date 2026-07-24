@@ -3,16 +3,149 @@
    Theme: Trade Shopify 15.3.0
 ===================================== */
 
+
+/* =====================================
+   Variables
+===================================== */
+
 :root {
   --maisa-radius: 12px;
+  --maisa-transition: .25s ease;
 }
 
-/* Botones */
+
+/* =====================================
+   Global Components
+===================================== */
+
+
+/* Botones generales */
 .button {
   border-radius: var(--maisa-radius);
+  transition: all var(--maisa-transition);
+  font-weight: 600;
+  letter-spacing: .02em;
 }
 
-/* Cards productos */
+.button:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Tarjetas productos */
 .card {
   border-radius: var(--maisa-radius);
+  overflow: hidden;
+}
+
+
+/* Imágenes productos */
+.card__media {
+  border-radius: var(--maisa-radius);
+  overflow: hidden;
+}
+
+
+/* =====================================
+   Header Grupo Maisa
+===================================== */
+
+
+/* Línea inferior */
+.header-wrapper {
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  transition: all var(--maisa-transition);
+}
+
+
+/* Header */
+.header {
+  min-height: 90px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+
+/* Logo */
+.header__heading-logo {
+  max-width: 180px;
+  height: auto;
+  transition: transform var(--maisa-transition);
+}
+
+
+.header__heading-link:hover .header__heading-logo {
+  transform: scale(1.03);
+}
+
+
+/* Menú */
+.header__menu-item {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  transition: opacity var(--maisa-transition);
+}
+
+
+.header__menu-item:hover {
+  opacity: .65;
+}
+
+
+/* Iconos */
+.header__icons {
+  gap: 14px;
+}
+
+
+.header__icon {
+  transition: transform var(--maisa-transition);
+}
+
+
+.header__icon:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Carrito contador */
+.cart-count-bubble {
+  font-size: 11px;
+}
+
+
+/* =====================================
+   Sticky Header
+===================================== */
+
+
+.scrolled-past-header .header-wrapper {
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+
+/* =====================================
+   Mobile
+===================================== */
+
+
+@media screen and (max-width: 749px) {
+
+  .header {
+    min-height: 70px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+
+  .header__heading-logo {
+    max-width: 140px;
+  }
+
+
+  .header__icons {
+    gap: 8px;
+  }
+
 }

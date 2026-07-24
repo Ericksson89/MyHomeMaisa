@@ -1,0 +1,56 @@
+.free-shipping{
+
+    background:#085945;
+    color:#fff;
+
+    padding:14px 18px;
+
+    border-radius:12px;
+
+    margin:20px 0;
+
+}
+
+
+.free-shipping__message{
+
+    font-size:15px;
+
+    margin-bottom:10px;
+
+}
+
+
+.free-shipping__progress{
+
+    width:100%;
+
+    height:8px;
+
+    background:#ffffff33;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+
+.free-shipping__fill{
+
+    width:0;
+
+    height:100%;
+
+    background:#fff;
+
+    transition:.35s;
+
+}
+
+
+.free-shipping.success{
+
+    background:#0a7d5c;
+
+}

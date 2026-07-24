@@ -1,0 +1,26 @@
+<!-- FREE SHIPPING BAR CARGADO -->
+
+<div 
+  id="FreeShippingBar"
+  class="free-shipping"
+  data-cart-total="{{ cart.total_price }}"
+>
+  <p id="FreeShippingMessage" class="free-shipping__message">
+    {% assign free_shipping_threshold = 100000 %}
+    
+    {% if cart.total_price >= free_shipping_threshold %}
+      🎉 ¡Felicidades! Tienes envío gratis
+    {% else %}
+      Te faltan {{ free_shipping_threshold | minus: cart.total_price | money }}
+      para obtener envío gratis
+    {% endif %}
+  </p>
+
+  <div class="free-shipping__progress">
+    <div 
+      id="FreeShippingFill"
+      class="free-shipping__fill"
+      style="width: {{ cart.total_price | times: 100 | divided_by: free_shipping_threshold }}%"
+    ></div>
+  </div>
+</div>

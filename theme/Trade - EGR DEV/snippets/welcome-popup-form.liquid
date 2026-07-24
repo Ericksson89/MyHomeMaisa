@@ -1,0 +1,66 @@
+<div class="maisa-popup__form-container" id="MaisaPopupForm">
+
+  <h2 class="maisa-popup__title">
+    Convierte tu hogar en una experiencia de hotel
+  </h2>
+
+
+  <p class="maisa-popup__description">
+    Obtén 5% de descuento en tu primera compra y acceso exclusivo a promociones, novedades y consejos para mejorar tu descanso.
+  </p>
+
+
+  {% form 'customer',
+    id: 'MaisaNewsletterForm',
+    class: 'maisa-popup__form'
+  %}
+
+
+    {% if form.posted_successfully? %}
+
+      <script>
+        localStorage.setItem(
+          "maisa_subscribed",
+          "true"
+        );
+      </script>
+
+      <div class="maisa-success-trigger"></div>
+
+
+    {% else %}
+
+
+      <input
+        type="hidden"
+        name="contact[tags]"
+        value="Suscriptores">
+
+
+      <input
+        type="email"
+        name="contact[email]"
+        class="maisa-popup__input"
+        placeholder="Ingresa tu correo electrónico"
+        required>
+
+
+      <button
+        type="submit"
+        class="maisa-popup__button">
+        Quiero mi descuento
+      </button>
+
+
+    {% endif %}
+
+
+  {% endform %}
+
+
+  <small class="maisa-popup__legal">
+    Al registrarte aceptas recibir correos promocionales de My Home by Maisa.
+  </small>
+
+
+</div>

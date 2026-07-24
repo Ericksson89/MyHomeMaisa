@@ -1,0 +1,67 @@
+{{ 'welcome-popup.css' | asset_url | stylesheet_tag }}
+
+<div
+  id="MaisaWelcomePopup"
+  class="maisa-popup"
+  aria-hidden="true"
+>
+
+  <div class="maisa-popup__overlay"></div>
+
+  <div class="maisa-popup__wrapper">
+
+    <button
+      class="maisa-popup__close"
+      aria-label="Cerrar popup">
+      &times;
+    </button>
+
+    <div class="maisa-popup__image">
+
+      {% if section.settings.image %}
+        {{
+          section.settings.image
+          | image_url: width: 900
+          | image_tag:
+            loading: 'lazy',
+            class: 'maisa-popup__img'
+        }}
+      {% endif %}
+
+    </div>
+
+    <div class="maisa-popup__content">
+
+      {% render 'welcome-popup-form' %}
+
+      {% render 'welcome-popup-success' %}
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="{{ 'popup-storage.js' | asset_url }}" defer></script>
+<script src="{{ 'popup-controller.js' | asset_url }}" defer></script>
+<script src="{{ 'popup-events.js' | asset_url }}" defer></script>
+<script src="{{ 'popup-form.js' | asset_url }}" defer></script>
+<script src="{{ 'popup-coupon.js' | asset_url }}" defer></script>
+<script src="{{ 'welcome-popup.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Welcome Popup",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Welcome Popup"
+    }
+  ]
+}
+{% endschema %}
